@@ -23,14 +23,25 @@ What questions would you ask to better define and narrow the problem statement? 
 Note: If it helps your decision-making, you may assume and list out the stakeholders' likely answers.
 
 
+
 **Your answer:**
+
+
+stakeholder 
+
+- Head of Operations, MoveEasy
+  parcel type 
+- customers
+  punyticality
+- deliverman
+  
 
 1. is the delivery date happens on a special occasion?
 2. what did the customer complain abt?
-3. will type of parcel category affected they will handle it?
 4. will the time affects the delivery?
 5. num_stops_on_route tht the driver takes?
-
+6. will my parcel deliver in time
+7. is my quality of the parcel okay or it is the right parcel?
 
 
 ---
