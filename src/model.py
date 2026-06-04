@@ -13,24 +13,7 @@ from sklearn.svm import SVR
 from sklearn.preprocessing import PolynomialFeatures
 
 
-# import sqlite to read db file
-import sqlite3
-import pandas as pd
-import numpy as np
-# data file sources
-db_file = 'data/delivery.db'
-# Create a SQL connection
-conn = sqlite3.connect(db_file)
-# SQL query
-query = "SELECT * FROM feedback"
-# Read the data into a DataFrame
-df = pd.read_sql_query(query, conn)
 
-print("connected to db")
-
-print("dataset")
-print(df.head())
-conn.close()
 
 print("connected to db")
 
