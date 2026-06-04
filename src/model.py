@@ -7,7 +7,7 @@ from sklearn.tree import DecisionTreeRegressor
 from sklearn import ensemble
 from sklearn.svm import SVR
 
-X_train, X_test, y_train,y_test = preprocessing.X_train, preprocessing.X_test, preprocessing.y_train,preprocessing.y_test
+X_train, X_test, y_train,y_test = preprocessing.split_test()
 
 lm = LinearRegression()
 lm.fit(X_train,y_train)
