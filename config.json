@@ -1,0 +1,10 @@
+{
+  "model": {
+    "type": ""
+  },
+  "preprocessing": {
+    "test_size": 0.3,
+    "random_state": 42,
+    "X":"['SpecialDayProximity', 'ExitRate', 'PageValue', 'TrafficSource', 'GeographicRegion', 'BounceRate', 'ProductPageTime', 'CustomerType_NEW_VISITOR', 'CustomerType_OTHER', 'CustomerType_RETURNING_VISITOR']"
+  }
+}

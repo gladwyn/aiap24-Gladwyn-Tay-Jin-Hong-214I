@@ -1,32 +1,14 @@
-import pandas as pd
-import numpy as np
-import matplotlib.pyplot as plt
-import seaborn as sns
+import preprocessing
 from scipy.stats import chi2_contingency
-from sklearn.model_selection import train_test_split
 from sklearn.linear_model import LinearRegression
 from sklearn.linear_model import Ridge, RidgeCV, Lasso
 from sklearn.metrics import mean_absolute_error
 from sklearn.tree import DecisionTreeRegressor
 from sklearn import ensemble
 from sklearn.svm import SVR
-from sklearn.preprocessing import PolynomialFeatures
 
+X_train, X_test, y_train,y_test = preprocessing.X_train, preprocessing.X_test, preprocessing.y_train,preprocessing.y_test
 
-
-
-print("connected to db")
-
-print("dataset")
-print(df.head())
-conn.close()
-#just default 1st
-
-X = df[[col for col in df.columns if col != 'rating']]
-
-y = df['rating']
-
-X_train, X_test, y_train,y_test = train_test_split(X,y,train_size=0.7,random_state=7)
 lm = LinearRegression()
 lm.fit(X_train,y_train)
 mae_train = mean_absolute_error(y_train,lm.predict(X_train))

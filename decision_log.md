@@ -26,18 +26,9 @@ Note: If it helps your decision-making, you may assume and list out the stakehol
 
 **Your answer:**
 
-
-stakeholder 
-
-- Head of Operations, MoveEasy
-  parcel type 
-- customers
-  punyticality
-- deliverman
-  
-
-1. is the delivery date happens on a special occasion?
-2. what did the customer complain abt?
+1. is the data cleaned or inconsistency?
+2. is the delivery date happens on a special occasion?
+3. what did the customer complain abt?
 4. will the time affects the delivery?
 5. num_stops_on_route tht the driver takes?
 6. will my parcel deliver in time
@@ -59,7 +50,7 @@ Complaints in customer feedback have risen, particularly mentioning late deliver
 parcels, and driver behaviour. The CEO is concerned because a major e-commerce client has hinted at
 switching providers if service quality doesn’t improve.
 Objectives
-The company wants to find out ways to improved customer rating. Understanding the parcel delivery demographic is crucial for improving custommers experience, and increasing customers rating.
+The company wants to find out ways (regression) or condition that affected the  improved customer rating especially the past 6 months . Understanding the parcel delivery demographic is crucial for improving custommers experience, and increasing customers rating.
 
 
 
