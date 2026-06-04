@@ -12,6 +12,33 @@ from sklearn import ensemble
 from sklearn.svm import SVR
 from sklearn.preprocessing import PolynomialFeatures
 
+
+# import sqlite to read db file
+import sqlite3
+import pandas as pd
+import numpy as np
+# data file sources
+db_file = 'data/online_shopping.db'
+# Create a SQL connection
+conn = sqlite3.connect(db_file)
+# SQL query
+query = "SELECT * FROM online_shopping"
+# Read the data into a DataFrame
+df = pd.read_sql_query(query, conn)
+
+print("connected to db")
+
+print("dataset")
+print(df.head())
+conn.close()
+
+df = pd.read_sql_query(query, conn)
+
+print("connected to db")
+
+print("dataset")
+print(df.head())
+conn.close()
 #just default 1st
 
 X = df[['screen_size', 'harddisk','ram','cpu_speed', 'rating']]
