@@ -18,11 +18,11 @@ import sqlite3
 import pandas as pd
 import numpy as np
 # data file sources
-db_file = 'data/online_shopping.db'
+db_file = 'data/delivery.db'
 # Create a SQL connection
 conn = sqlite3.connect(db_file)
 # SQL query
-query = "SELECT * FROM online_shopping"
+query = "SELECT * FROM feedback"
 # Read the data into a DataFrame
 df = pd.read_sql_query(query, conn)
 
@@ -31,8 +31,6 @@ print("connected to db")
 print("dataset")
 print(df.head())
 conn.close()
-
-df = pd.read_sql_query(query, conn)
 
 print("connected to db")
 
