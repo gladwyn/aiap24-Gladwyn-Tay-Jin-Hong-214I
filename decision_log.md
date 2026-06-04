@@ -27,12 +27,18 @@ Note: If it helps your decision-making, you may assume and list out the stakehol
 **Your answer:**
 
 1. is the data cleaned or inconsistency?
+- we can do the check in eda via unique /missing value
 2. is the delivery date happens on a special occasion?
+- 
 3. what did the customer complain abt?
-4. will the time affects the delivery?
-5. num_stops_on_route tht the driver takes?
-6. will my parcel deliver in time
-7. is my quality of the parcel okay or it is the right parcel?
+- we can use nlp to generate postive/negative
+4. will the time or the day affects the quality of delivery?
+
+5. how much num_stops_on_route tht the driver takes to earn the most profit especially freelaNCER?
+
+6. will my parcel deliver in time and in good condition or it is the right parcel
+
+7. what causes that the recent drop in the rating
 
 
 ---
@@ -43,16 +49,15 @@ Restate, in your own words, the refined problem you decided to solve. List your 
 
 
 **Your answer:**
-
-background stories
 Over the past six months, MoveEasy’s average customer rating has dropped from 4.4 to 3.9 stars.
 Complaints in customer feedback have risen, particularly mentioning late deliveries, rough handling of
-parcels, and driver behaviour. The CEO is concerned because a major e-commerce client has hinted at
-switching providers if service quality doesn’t improve.
-Objectives
-The company wants to find out ways (regression) or condition that affected the  improved customer rating especially the past 6 months . Understanding the parcel delivery demographic is crucial for improving custommers experience, and increasing customers rating.
-
-
+parcels, and driver behaviour. 
+Our customer ratings have been dropping and we think it’s a delivery problem. We’d like to use AI to
+fix it. Can your team build us something
+What I really want is something that helps my dispatch team see, for each upcoming delivery, how
+likely it is to run into trouble — and ideally, how bad the trouble would be. So they can prioritise their
+attention. We can’t hire more drivers right now, so any solution has to work with the fleet we have.
+build a regression model to predict the customers rating and its contributations factors.
 
 ---
 
