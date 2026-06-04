@@ -1,4 +1,4 @@
-name: AIAP Assessment 23
+name: AIAP Assessment 24
 on: [push, workflow_dispatch]
 
 jobs:
