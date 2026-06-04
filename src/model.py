@@ -41,9 +41,9 @@ print(df.head())
 conn.close()
 #just default 1st
 
-X = df[['screen_size', 'harddisk','ram','cpu_speed', 'rating']]
-# 'brand', 'color','cpu','OS','special_features','graphics_coprocessor','graphics' is categorical
-y = df['price']
+X = df[[col for col in df.columns if col != 'rating']]
+
+y = df['rating']
 
 X_train, X_test, y_train,y_test = train_test_split(X,y,train_size=0.7,random_state=7)
 lm = LinearRegression()
