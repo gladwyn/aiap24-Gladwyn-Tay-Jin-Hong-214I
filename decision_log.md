@@ -83,7 +83,7 @@ Where did you use the AI assistant in this work? Give three specific examples of
 
 **Your answer:**
 
-- claude
+- eda.ipynb use gemini to generate code for insight based on what i want the visualization and changed the design of it.
 
 
 
