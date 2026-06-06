@@ -16,6 +16,8 @@ def clean(df_feedback,df_delivery):
         'Fragile ': 'fragile',
         'refrig.':'refrigerated'
     }
+    df_delivery['vehicle_type'] = df_delivery['vehicle_type'].str.strip()
+    df_delivery['branch'] = df_delivery['branch'].str.strip()
     df_delivery['branch'] = df_delivery['branch'].replace(branch_mapping)
     df_delivery['parcel_category'] = df_delivery['parcel_category'].replace(parcel_mapping)
     for col in delivery_list:
@@ -29,41 +31,26 @@ def clean(df_feedback,df_delivery):
     # Drop rows where rating is NA
     if 'rating' in df.columns:
         df = df.dropna(subset=['rating'])
-
-    # Drop payment_method column if present
-    df = df.drop('payment_method', axis=1, errors='ignore')
-
-    # Fill missing vehicle_type with its mode
-    if 'vehicle_type' in df.columns:
-        modes = df['vehicle_type'].mode()
-        if not modes.empty:
-            df['vehicle_type'] = df['vehicle_type'].fillna(modes[0])
-
-    # Fill numeric columns (except comment and postal-related) with mean
-    exclude_mask = df.columns.str.contains('comment|postal', case=False)
-    exclude_cols = df.columns[exclude_mask].tolist()
-    num_cols = df.select_dtypes(include=[np.number]).columns.tolist()
-    num_cols_to_fill = [c for c in num_cols if c not in exclude_cols]
-    if num_cols_to_fill:
-        df[num_cols_to_fill] = df[num_cols_to_fill].fillna(df[num_cols_to_fill].mean())
-
-    # Keep original behavior: drop recipient postal code if present
+    cat_cols_to_fill = ['payment_method','vehicle_type']
+    for col in  cat_cols_to_fill :
+            df[col] = df[col].fillna(df[col].mode()[0])
+    num_cols_to_fill = ['parcel_weight_kg','parcel_value_sgd','num_stops_on_route','driver_experience_months']
+    for col in  num_cols_to_fill :
+        df[col] = df[col].apply(pd.to_numeric, errors='coerce')
+        df[col] = df[col].fillna(df[col].mean())
     df = df.drop('recipient_postal_code', axis=1, errors='ignore')
-
-    
+    df = df.drop('comment', axis=1, errors='ignore')
     return df
 
-def one_hot_encode(df, drop_first=True):
-    categorical_cols = df.select_dtypes(include=['object', 'category']).columns.tolist()
-    if not categorical_cols:
-        return df
-    return pd.get_dummies(df, columns=categorical_cols, drop_first=drop_first)
-
+def one_hot_encode(df):
+    encode_list = ['parcel_category', 'vehicle_type', 'branch', 'delivery_priority','payment_method']
+    df = pd.get_dummies(df, columns=encode_list, dtype=int)
+    return df
 
 def feature_engineering(df_feedback, df_delivery):
     df = clean(df_feedback, df_delivery)
     df = df.drop(df.columns[df.columns.str.contains('datetime', case=False)], axis=1)
-    df = one_hot_encode(df, drop_first=True)
+    df = one_hot_encode(df)
     return df
 
 def split_test(df_feedback, df_delivery):

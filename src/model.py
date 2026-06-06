@@ -8,7 +8,6 @@ import preprocessing
 
 df_feedback, df_delivery = connect.df_feedback, connect.df_delivery
 X_train, X_test, y_train, y_test = preprocessing.split_test(df_feedback, df_delivery)
-print("Data split completed.")
 lm = LinearRegression()
 lm.fit(X_train,y_train)
 mae_train = mean_absolute_error(y_train,lm.predict(X_train))
