@@ -1,7 +1,6 @@
-import connect
+
 import pandas as pd
 from sklearn.model_selection import train_test_split
-import numpy as np
 
 
 
@@ -27,8 +26,6 @@ def clean(df_feedback,df_delivery):
     df = merged_df.loc[:, ~merged_df.columns.str.contains('id')]
     # Drop feedback date column if present
     df = df.drop('feedback_datetime', axis=1, errors='ignore')
-
-    # Drop rows where rating is NA
     if 'rating' in df.columns:
         df = df.dropna(subset=['rating'])
     cat_cols_to_fill = ['payment_method','vehicle_type']
@@ -38,7 +35,7 @@ def clean(df_feedback,df_delivery):
     for col in  num_cols_to_fill :
         df[col] = df[col].apply(pd.to_numeric, errors='coerce')
         df[col] = df[col].fillna(df[col].mean())
-    df = df.drop('recipient_postal_code', axis=1, errors='ignore')
+    df = df.drop('recipient_postal_code', axis=1, errors='ignore') #remove cuz similar to branch
     df = df.drop('comment', axis=1, errors='ignore')
     return df
 

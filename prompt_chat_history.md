@@ -5,7 +5,7 @@
 **Email (as used in your application):**
 
 **AI assistant(s) used:** _(e.g., Claude 4.6 Sonnet, ChatGPT GPT-5, GitHub Copilot, Cursor)_
-
+Claude 4.6 Sonnet, GitHub Copilot,Gemini 
 ---
 
 ## How to fill in this document
@@ -24,6 +24,8 @@ actually read. They will be cross-checked.
 For tools without share links (IDE-based assistants like Cursor, GitHub Copilot
 Chat, or Claude Code in agent mode), write *"not available"* under share links
 for that chat and rely on the transcript.
+
+
 
 ### What counts as editing
 

@@ -26,19 +26,19 @@ Note: If it helps your decision-making, you may assume and list out the stakehol
 
 **Your answer:**
 
-1. is the data cleaned or inconsistency?
-- we can do the check in eda via unique /missing value
-2. is the delivery date happens on a special occasion?
-- 
+1. What does a valid delivery record look like — are there known data quality gaps?
+
+2. Do seasonal or event-driven demand spikes exist, and do we have historical labels for them?
+
 3. what did the customer complain abt?
-- we can use nlp to generate postive/negative
-4. will the time or the day affects the quality of delivery?
+- we can use nlp to generate positive/negative
+4. Is delivery quality measured as on-time rate, damage rate, or wrong-item rate?
 
 5. how much num_stops_on_route tht the driver takes to earn the most profit especially freelaNCER?
 
-6. will my parcel deliver in time and in good condition or it is the right parcel
+6. What is the primary prediction target: on-time delivery, condition on arrival, or both?
 
-7. what causes that the recent drop in the rating
+7. Is there a known event or time window associated with the rating decline, and do we have pre/post data?
 
 
 ---
@@ -69,7 +69,7 @@ Walk through three key decisions you made during Solution Development. For each:
 **Your answer:**
 
 
-- nlp/ sementinel analysis to analyze custyomer reviews via token or bag of words
+- nlp/ sementinel analysis to analyze customer reviews via token or bag of words
 - break down date into day and time and further analysis special occassion
 - clean of missing data and inconsistency
 
@@ -96,9 +96,11 @@ If you had one more week to continue this project, what would you do next, and w
 
 
 **Your answer:**
+- investigate more visualization give deeper insight
 
+- nlp to determin user complain 
 
-
+-  timestamp data
 
 
 ---
