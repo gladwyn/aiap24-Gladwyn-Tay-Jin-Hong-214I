@@ -1,11 +1,13 @@
 # AIAP Technical Assessment — Prompt Chat History
 
 **Candidate name (as in NRIC):**
+Gladwyn Tay Jin Hong
 
 **Email (as used in your application):**
+gladwyntayjinhong@gmail.com
 
 **AI assistant(s) used:** _(e.g., Claude 4.6 Sonnet, ChatGPT GPT-5, GitHub Copilot, Cursor)_
-Claude 4.6 Sonnet, GitHub Copilot,Gemini 
+Claude 4.6 Sonnet, GitHub Copilot,Gemini 3.5 flash
 ---
 
 ## How to fill in this document
@@ -27,6 +29,7 @@ for that chat and rely on the transcript.
 
 
 
+
 ### What counts as editing
 
 - **Allowed:** removing personal identifiers (real names, emails, API keys);
@@ -44,6 +47,8 @@ That transparency is itself a positive signal.
 
 ## Part 1 — Share Links
 
+
+
 List one share link per chat with the AI. Use a short descriptor so assessors
 know what each chat was about.
 
@@ -53,6 +58,8 @@ know what each chat was about.
 
 _(Add more lines as needed. Mark "not available" for IDE-based tools.)_
 
+- **Session 1** -  https://gemini.google.com/share/2c4bd0b0333c
+- s2 -  https://claude.ai/chat/c895014d-15f0-4f9f-b3c6-8a71a27242de
 ---
 
 ## Part 2 — Transcripts

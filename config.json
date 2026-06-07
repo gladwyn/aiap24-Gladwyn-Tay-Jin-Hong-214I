@@ -1,10 +1,43 @@
 {
-  "model": {
-    "type": ""
-  },
-  "preprocessing": {
-    "test_size": 0.3,
-    "random_state": 42,
-    "X":"['SpecialDayProximity', 'ExitRate', 'PageValue', 'TrafficSource', 'GeographicRegion', 'BounceRate', 'ProductPageTime', 'CustomerType_NEW_VISITOR', 'CustomerType_OTHER', 'CustomerType_RETURNING_VISITOR']"
-  }
+    "data": {
+        "db_path": "data/delivery.db"
+    },
+    "preprocessing": {
+        "test_size": 0.3,
+        "random_state": 42,
+        "target": "rating",
+        "drop_columns": ["recipient_postal_code", "comment", "feedback_datetime"],
+        "categorical_fill": ["payment_method", "vehicle_type"],
+        "numerical_fill": ["parcel_weight_kg", "parcel_value_sgd", "num_stops_on_route", "driver_experience_months"],
+        "encode_columns": ["parcel_category", "vehicle_type", "branch", "delivery_priority", "payment_method"]
+    },
+    "model": {
+        "type": "random_forest",
+        "models_to_run": ["linear_regression", "decision_tree", "gradient_boosting", "random_forest"],
+        "random_forest": {
+            "n_estimators": 200,
+            "max_depth": 12,
+            "random_state": 42
+        },
+        "gradient_boosting": {
+            "n_estimators": 100,
+            "learning_rate": 0.1,
+            "max_depth": 5,
+            "random_state": 42
+        },
+        "decision_tree": {
+            "max_depth": 10,
+            "random_state": 42
+        },
+        "ridge": {
+            "alpha": 10
+        },
+        "lasso": {
+            "alpha": 1
+        }
+    },
+    "logging": {
+        "log_file": "ml_experiments.log",
+        "level": "INFO"
+    }
 }
