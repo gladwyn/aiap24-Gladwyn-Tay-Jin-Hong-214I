@@ -63,7 +63,7 @@ All model types, hyperparameters, and preprocessing settings are in `config.json
 **To change which models run**, edit `model.models_to_run`:
 
 ```json
-"models_to_run": ["linear_regression", "decision_tree", "gradient_boosting", "random_forest"]
+"models_to_run": ["linear_regression", "decision_tree", "gradient_boosting", "random_forest","ridge", "lasso"]
 ```
 
 **Supported model keys:** `linear_regression`, `ridge`, `lasso`, `decision_tree`, `gradient_boosting`, `random_forest`
