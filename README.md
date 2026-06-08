@@ -17,8 +17,6 @@ aiap24-Gladwyn-Tay-Jin-Hong-214I/
 ├── requirements.txt            # Python dependencies
 ├── decision_log.md             # Task 2: Decision log
 ├── prompt_chat_history.md      # Task 4: AI assistant chat history
-├── data/                       # Place delivery.db here (NOT committed to repo)
-│   └── delivery.db
 └── src/
     ├── main.py                 # Pipeline entry point — run this
     ├── connect.py              # Database connection via SQLite
