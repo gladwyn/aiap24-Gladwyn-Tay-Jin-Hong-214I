@@ -1,0 +1,30 @@
+2026-06-08 12:12:06 - [INFO] - __main__ - ============================================================
+2026-06-08 12:12:06 - [INFO] - __main__ - MoveEasy Delivery Rating Prediction Pipeline — START
+2026-06-08 12:12:06 - [INFO] - __main__ - ============================================================
+2026-06-08 12:12:06 - [INFO] - connect - Connecting to database at: data/delivery.db
+2026-06-08 12:12:07 - [INFO] - connect - Loaded 150750 delivery records and 54972 feedback records.
+2026-06-08 12:12:07 - [INFO] - preprocessing - Merged dataframe shape: (151023, 22)
+2026-06-08 12:12:07 - [INFO] - preprocessing - Standardised categorical values.
+2026-06-08 12:12:08 - [INFO] - preprocessing - Engineered datetime-based features: delay_minutes, pickup_to_delivery_hours, is_late.
+2026-06-08 12:12:08 - [INFO] - preprocessing - Columns after dropping: ['branch', 'distance_km', 'parcel_weight_kg', 'parcel_value_sgd', 'parcel_category', 'delivery_priority', 'num_stops_on_route', 'driver_experience_months', 'vehicle_type', 'payment_method', 'rating', 'delay_minutes', 'pickup_to_delivery_hours', 'is_late']
+2026-06-08 12:12:08 - [INFO] - preprocessing - Dropped 98964 rows with missing target.
+2026-06-08 12:12:08 - [INFO] - preprocessing - Imputed missing values.
+2026-06-08 12:12:08 - [INFO] - preprocessing - One-hot encoded: ['parcel_category', 'vehicle_type', 'branch', 'delivery_priority', 'payment_method']
+2026-06-08 12:12:08 - [INFO] - preprocessing - Train size: 37491, Test size: 16068, Features: 25
+2026-06-08 12:12:08 - [INFO] - model - Training model: linear_regression
+2026-06-08 12:12:08 - [INFO] - model - [linear_regression] MAE train=0.5687 test=0.5637 | RMSE train=0.7155 test=0.7085 | R² train=0.4759 test=0.4761
+2026-06-08 12:12:08 - [INFO] - model - Training model: decision_tree
+2026-06-08 12:12:08 - [INFO] - model - [decision_tree] MAE train=0.5240 test=0.5755 | RMSE train=0.6674 test=0.7478 | R² train=0.5441 test=0.4164
+2026-06-08 12:12:08 - [INFO] - model - Training model: gradient_boosting
+2026-06-08 12:12:17 - [INFO] - model - [gradient_boosting] MAE train=0.5430 test=0.5648 | RMSE train=0.6734 test=0.7092 | R² train=0.5358 test=0.4752
+2026-06-08 12:12:17 - [INFO] - model - Training model: random_forest
+2026-06-08 12:12:42 - [INFO] - model - [random_forest] MAE train=0.4901 test=0.5623 | RMSE train=0.6002 test=0.7068 | R² train=0.6313 test=0.4787
+2026-06-08 12:12:42 - [INFO] - model - Training model: lasso
+2026-06-08 12:12:42 - [INFO] - model - [lasso] MAE train=0.6438 test=0.6392 | RMSE train=0.8244 test=0.8112 | R² train=0.3043 test=0.3133
+2026-06-08 12:12:42 - [INFO] - model - Training model: ridge
+2026-06-08 12:12:42 - [INFO] - model - [ridge] MAE train=0.5688 test=0.5637 | RMSE train=0.7155 test=0.7085 | R² train=0.4759 test=0.4761
+2026-06-08 12:12:42 - [INFO] - model - Best model: random_forest (test MAE = 0.5623)
+2026-06-08 12:12:42 - [INFO] - model - Top feature: delay_minutes
+2026-06-08 12:12:42 - [INFO] - log - EXPERIMENT START - Parameters: {"type": "random_forest", "models_to_run": ["linear_regression", "decision_tree", "gradient_boosting", "random_forest", "lasso", "ridge"], "random_forest": {"n_estimators": 200, "max_depth": 12, "random_state": 42}, "gradient_boosting": {"n_estimators": 100, "learning_rate": 0.1, "max_depth": 5, "random_state": 42}, "decision_tree": {"max_depth": 10, "random_state": 42}, "ridge": {"alpha": 10}, "lasso": {"alpha": 1}}
+2026-06-08 12:12:42 - [INFO] - log - EXPERIMENT END   - Results:    {"best_model": "random_forest", "mae_test": 0.5623, "rmse_test": 0.7068, "r2_test": 0.4787}
+2026-06-08 12:12:42 - [INFO] - __main__ - Pipeline completed successfully.

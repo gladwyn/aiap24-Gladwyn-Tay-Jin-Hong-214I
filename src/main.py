@@ -1,13 +1,4 @@
-"""
-main.py
--------
-Entry point for the MoveEasy delivery rating prediction pipeline.
 
-Usage
------
-    python src/main.py                          # uses default config.json
-    python src/main.py --config config.json     # explicit path
-"""
 
 import argparse
 import logging
@@ -38,14 +29,8 @@ def parse_args():
 def main():
     args = parse_args()
 
-    # ------------------------------------------------------------------ #
-    # 1. Load configuration
-    # ------------------------------------------------------------------ #
     config = load_config(args.config)
 
-    # ------------------------------------------------------------------ #
-    # 2. Set up logging
-    # ------------------------------------------------------------------ #
     log_cfg = config.get("logging", {})
     setup_logging(
         log_file=log_cfg.get("log_file", "ml_experiments.log"),
@@ -56,29 +41,17 @@ def main():
     logger.info("MoveEasy Delivery Rating Prediction Pipeline — START")
     logger.info("=" * 60)
 
-    # ------------------------------------------------------------------ #
-    # 3. Load raw data
-    # ------------------------------------------------------------------ #
     db_path = config["data"]["db_path"]
     df_feedback, df_delivery = load_data(db_path)
 
-    # ------------------------------------------------------------------ #
-    # 4. Preprocess
-    # ------------------------------------------------------------------ #
     preprocessor = Preprocessor(config["preprocessing"])
     X_train, X_test, y_train, y_test = preprocessor.fit_transform(
         df_feedback, df_delivery
     )
 
-    # ------------------------------------------------------------------ #
-    # 5. Train & evaluate models
-    # ------------------------------------------------------------------ #
     trainer = ModelTrainer(config["model"])
     results_df, best_model = trainer.run(X_train, X_test, y_train, y_test)
 
-    # ------------------------------------------------------------------ #
-    # 6. Print summary table
-    # ------------------------------------------------------------------ #
     print("\n" + "=" * 70)
     print("MODEL COMPARISON (sorted by Test MAE ↑ = better)")
     print("=" * 70)
@@ -91,17 +64,11 @@ def main():
     print(f"  Test RMSE  : {best_row['rmse_test']:.4f}")
     print(f"  Test R²    : {best_row['r2_test']:.4f}")
 
-    # ------------------------------------------------------------------ #
-    # 7. Feature importance (tree-based models only)
-    # ------------------------------------------------------------------ #
     imp_df = trainer.feature_importance(best_model, list(X_train.columns))
     if not imp_df.empty:
         print(f"\nTop-15 Feature Importances ({best_row['model']}):")
         print(imp_df.to_string(index=False))
 
-    # ------------------------------------------------------------------ #
-    # 8. Log experiment to file
-    # ------------------------------------------------------------------ #
     log_experiment(
         hyperparameters=config["model"],
         evaluation_results={

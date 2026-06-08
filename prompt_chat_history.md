@@ -59,7 +59,8 @@ know what each chat was about.
 _(Add more lines as needed. Mark "not available" for IDE-based tools.)_
 
 - **Session 1** -  https://gemini.google.com/share/2c4bd0b0333c
-- s2 -  https://claude.ai/chat/c895014d-15f0-4f9f-b3c6-8a71a27242de
+- **Session 2**  -  https://claude.ai/chat/c895014d-15f0-4f9f-b3c6-8a71a27242de\
+- **Session 3** — [brief description] — [tool name]: https://claude.ai/share/ee1cfbe7-0ab3-4ef4-ae6b-e2adecdf32a3
 ---
 
 ## Part 2 — Transcripts

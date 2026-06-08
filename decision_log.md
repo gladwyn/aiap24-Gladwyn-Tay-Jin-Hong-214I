@@ -26,20 +26,15 @@ Note: If it helps your decision-making, you may assume and list out the stakehol
 
 **Your answer:**
 
-1. What does a valid delivery record look like — are there known data quality gaps?
 
-2. Do seasonal or event-driven demand spikes exist, and do we have historical labels for them?
 
-3. what did the customer complain abt?
-- we can use nlp to generate positive/negative
-4. Is delivery quality measured as on-time rate, damage rate, or wrong-item rate?
 
-5. how much num_stops_on_route tht the driver takes to earn the most profit especially freelaNCER?
-
-6. What is the primary prediction target: on-time delivery, condition on arrival, or both?
-
-7. Is there a known event or time window associated with the rating decline, and do we have pre/post data?
-
+1. Do seasonal or event-driven demand spikes exist, and do we have historical labels for them?
+if it is during peak session like christmas, 12.12 or 11.11 the rate of purchase will be high cause deliver to be  higher.
+2. what did the customer complain abt?
+customer complain about rough handle,impolite service generally will afects the rating
+3. Is delivery quality measured as on-time rate, damage rate, or wrong-item rate?
+Reassign the driver? Adjust route order? Without knowing the intervention, we cannot validate whether our output is actionable.if the deliveryman have high error.
 
 ---
 
@@ -47,17 +42,14 @@ Note: If it helps your decision-making, you may assume and list out the stakehol
 
 Restate, in your own words, the refined problem you decided to solve. List your key assumptions. Briefly note what other framings you considered, and what you deliberately left out or scoped down, and why.
 
+**Problem Statement:**  
+Given the features known at or before dispatch time, predict the customer rating a delivery will receive. Flag deliveries predicted to receive a rating below 3 as high-risk, so dispatchers can prioritise attention and intervention.
+The Head of Operations said two things: (1) wants to see "how likely it is to run into trouble". (2) wants to know "how bad the trouble would be." 
 
-**Your answer:**
-Over the past six months, MoveEasy’s average customer rating has dropped from 4.4 to 3.9 stars.
-Complaints in customer feedback have risen, particularly mentioning late deliveries, rough handling of
-parcels, and driver behaviour. 
-Our customer ratings have been dropping and we think it’s a delivery problem. We’d like to use AI to
-fix it. Can your team build us something
-What I really want is something that helps my dispatch team see, for each upcoming delivery, how
-likely it is to run into trouble — and ideally, how bad the trouble would be. So they can prioritise their
-attention. We can’t hire more drivers right now, so any solution has to work with the fleet we have.
-build a regression model to predict the customers rating and its contributations factors.
+I chose **customer rating** as the target because it is the directly stated business concern (ratings dropped from 4.4 to 3.9), it aggregates multiple complaint types (lateness, handling, driver behaviour), and it is the metric the e-commerce client is watching.
+
+**key assumptions**
+- based on metadata, the ways we handle missing value , we can also standardlisation based on it.
 
 ---
 
@@ -68,10 +60,28 @@ Walk through three key decisions you made during Solution Development. For each:
 
 **Your answer:**
 
+**1. Regression over classification**  
+Rating is an ordinal continuous variable (1–5). Treating it as regression preserves the order and magnitude of ratings, which matters for dispatchers who want to distinguish a predicted 2.1 from a predicted 1.3. I compared Linear Regression, Decision Tree, Gradient Boosting, and Random Forest using MAE as the primary metric.
 
-- nlp/ sementinel analysis to analyze customer reviews via token or bag of words
-- break down date into day and time and further analysis special occassion
-- clean of missing data and inconsistency
+**2. Feature engineering: delay_minutes and is_late**  
+The strongest hypothesis from EDA was that late deliveries drive low ratings. I engineered `delay_minutes` (actual minus promised delivery time) and `is_late` (binary flag) from the datetime columns. This converts implicit timing information into an explicit predictive signal.
+
+Note: these features use `delivery_datetime` which is post-delivery. For real-time dispatch, a predicted delay proxy would be needed. I kept them for the offline modelling task as they validate the hypothesis and establish an upper bound on predictive performance.
+
+**3. Dropping recipient_postal_code**  
+`recipient_postal_code` is anonymised and redundant with `branch` (depot origin). Including it would add noise without interpretable signal.
+
+**4. Excluding  _id(s) columns**  
+ID is anonymised and would cause bias if any id is involved in the data appear in both train and test. Feature importance from the final model should instead surface `driver_experience_months`, which is the interpretable proxy for driver quality.
+
+**5. Imputation strategy**  
+Mode imputation for categoricals (payment_method, vehicle_type) and mean imputation for numericals. Rationale: the dataset is operational data with values missing at random (not systematically), so simple imputation is adequate and avoids dropping rows.
+
+**6. Configurable pipeline via config.json**  
+All model types, hyperparameters, and preprocessing settings are externalised to config.json. This allows the operations team or a future engineer to experiment with different models without touching the source code.
+
+**7. MAE as primary metric**  
+MAE is interpretable in the target's native units (stars out of 5). "The model is off by 0.45 stars on average" is meaningful to a non-technical stakeholder. RMSE is reported as a secondary metric to surface large errors.
 
 
 ---
@@ -85,7 +95,7 @@ Where did you use the AI assistant in this work? Give three specific examples of
 
 - eda.ipynb use gemini to generate code for insight based on what i want the visualization and changed the design of it.
 
-
+- the generate of standard ml pipeline using claude
 
 
 ---

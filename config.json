@@ -13,7 +13,7 @@
     },
     "model": {
         "type": "random_forest",
-        "models_to_run": ["linear_regression", "decision_tree", "gradient_boosting", "random_forest"],
+        "models_to_run": ["linear_regression", "decision_tree", "gradient_boosting", "random_forest","lasso","ridge"],
         "random_forest": {
             "n_estimators": 200,
             "max_depth": 12,

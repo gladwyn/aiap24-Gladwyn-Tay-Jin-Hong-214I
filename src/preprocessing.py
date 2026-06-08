@@ -169,7 +169,6 @@ class Preprocessor:
         return df
 
     def _encode(self, df: pd.DataFrame) -> pd.DataFrame:
-        """One-hot encode specified categorical columns."""
         cols_present = [c for c in self.encode_columns if c in df.columns]
         df = pd.get_dummies(df, columns=cols_present, dtype=int)
         logger.info(f"One-hot encoded: {cols_present}")
@@ -178,13 +177,6 @@ class Preprocessor:
     def fit_transform(
         self, df_feedback: pd.DataFrame, df_delivery: pd.DataFrame
     ) -> tuple:
-        """
-        Run the full preprocessing pipeline and return train/test splits.
-
-        Returns
-        -------
-        X_train, X_test, y_train, y_test
-        """
         # Keep raw delivery for feature engineering before datetime cols are dropped
         raw_delivery = df_delivery.copy()
 

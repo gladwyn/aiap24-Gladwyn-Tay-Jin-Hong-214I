@@ -1,18 +1,4 @@
-"""
-model.py
---------
-Model training, evaluation, and selection for the MoveEasy
-delivery rating prediction pipeline.
 
-Supports
---------
-- linear_regression
-- ridge
-- lasso
-- decision_tree
-- gradient_boosting
-- random_forest
-"""
 
 import logging
 import numpy as np
@@ -29,9 +15,6 @@ from sklearn.metrics import (
 logger = logging.getLogger(__name__)
 
 
-# ---------------------------------------------------------------------------
-# Registry: map config string → (class, param_key)
-# ---------------------------------------------------------------------------
 MODEL_REGISTRY = {
     "linear_regression": (LinearRegression, None),
     "ridge": (Ridge, "ridge"),
@@ -43,20 +26,6 @@ MODEL_REGISTRY = {
 
 
 def _build_model(model_key: str, model_config: dict):
-    """
-    Instantiate a scikit-learn model from the registry using config parameters.
-
-    Parameters
-    ----------
-    model_key : str
-        One of the keys in MODEL_REGISTRY.
-    model_config : dict
-        Full model section of config.json.
-
-    Returns
-    -------
-    Fitted-ready sklearn estimator.
-    """
     if model_key not in MODEL_REGISTRY:
         raise ValueError(
             f"Unknown model '{model_key}'. Choose from: {list(MODEL_REGISTRY.keys())}"
@@ -67,19 +36,7 @@ def _build_model(model_key: str, model_config: dict):
 
 
 def _evaluate(model, X_train, X_test, y_train, y_test, model_name: str) -> dict:
-    """
-    Compute MAE, RMSE, and R² on train and test sets.
-
-    MAE is the primary metric because it measures average absolute error
-    in rating units (1–5 scale), making it directly interpretable for
-    the dispatch team.  RMSE penalises large errors more heavily, useful
-    for catching systematic late-delivery spikes.  R² indicates overall
-    explanatory power.
-
-    Returns
-    -------
-    dict with all metrics.
-    """
+    
     train_pred = model.predict(X_train)
     test_pred = model.predict(X_test)
 
@@ -103,14 +60,6 @@ def _evaluate(model, X_train, X_test, y_train, y_test, model_name: str) -> dict:
 
 
 class ModelTrainer:
-    """
-    Trains and evaluates one or more regression models.
-
-    Usage
-    -----
-    trainer = ModelTrainer(config["model"])
-    results_df, best_model = trainer.run(X_train, X_test, y_train, y_test)
-    """
 
     def __init__(self, model_config: dict):
         self.model_config = model_config
@@ -127,16 +76,6 @@ class ModelTrainer:
         y_train: pd.Series,
         y_test: pd.Series,
     ) -> tuple[pd.DataFrame, object]:
-        """
-        Train all configured models and return a results summary plus the best model.
-
-        Returns
-        -------
-        results_df : pd.DataFrame
-            One row per model with MAE, RMSE, R² on train and test.
-        best_model : sklearn estimator
-            The model with the lowest test MAE.
-        """
         all_results = []
 
         for model_key in self.models_to_run:
@@ -164,10 +103,7 @@ class ModelTrainer:
     def feature_importance(
         self, model, feature_names: list, top_n: int = 15
     ) -> pd.DataFrame:
-        """
-        Return top-N feature importances for tree-based models.
-        Returns an empty DataFrame for linear models.
-        """
+
         if hasattr(model, "feature_importances_"):
             imp = pd.DataFrame(
                 {"feature": feature_names,
