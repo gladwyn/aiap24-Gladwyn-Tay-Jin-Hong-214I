@@ -107,8 +107,9 @@ If you had one more week to continue this project, what would you do next, and w
 
 
 **Your answer:**
-- investigate more visualization give deeper insight
+- investigate more visualization give deeper insight. like explore more bivariate or mutivariate visualizationb related to rating and other correlated factors.
 
-- nlp to determin user complain 
+- nlp to determin user complaint . A fine-tuned BERT classifier could extract sentiment and complaint categories to either enrich features or fill missing ratings.
+
 
 ---
