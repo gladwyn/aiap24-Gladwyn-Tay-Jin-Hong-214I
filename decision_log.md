@@ -95,6 +95,7 @@ Where did you use the AI assistant in this work? Give three specific examples of
 
 - eda.ipynb use gemini to generate code for insight based on what i want the visualization and changed the design of it.
 
+
 - the generate of standard ml pipeline using claude
 
 
@@ -109,8 +110,5 @@ If you had one more week to continue this project, what would you do next, and w
 - investigate more visualization give deeper insight
 
 - nlp to determin user complain 
-
--  timestamp data
-
 
 ---

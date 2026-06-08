@@ -181,6 +181,7 @@ The prediction task is **regression** — predicting a continuous rating on a 1�
 | **Decision Tree** | Captures non-linear feature interactions without feature scaling. Useful for identifying rule-based patterns (e.g., late + fragile → low rating). Prone to overfitting — monitored via train/test MAE gap. |
 | **Gradient Boosting** | Sequentially corrects errors of prior trees. Typically strong on structured tabular data with heterogeneous feature types. Slower to train but often the best single-model performer. |
 | **Random Forest** | Ensemble of decorrelated trees. Robust to noise and less prone to overfitting than a single decision tree. Provides reliable feature importances for interpretability. |
+| lasso | reduces coefficency and removes unnecasary factors |
 
 The best model is selected automatically by lowest test MAE and reported at the end of each run.
 
